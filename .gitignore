@@ -1,0 +1,7 @@
+backend/vendor/
+backend/.env
+backend/storage/logs/
+backend/prof-instructions/
+
+.DS_Store
+Thumbs.db
