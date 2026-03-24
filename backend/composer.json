@@ -1,0 +1,19 @@
+{
+    "name": "restaurant/vanilla-php-api",
+    "description": "Vanilla PHP MVC REST API for a restaurant business with MySQL stored procedures",
+    "type": "project",
+    "require": {
+        "php": "^8.0",
+        "ext-pdo": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "serve": "php -S localhost:8080 -t public",
+        "lint": "php -l public/index.php"
+    }
+}
