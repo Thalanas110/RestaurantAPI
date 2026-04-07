@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harbor Fire Grill | Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/admin.css" />
+  </head>
+  <body data-page="admin" class="admin-body">
+    <div class="admin-shell">
+      <header class="admin-header">
+        <div class="admin-header__inner container">
+          <div class="brand">
+            <span class="admin-badge">HF</span>
+            <span class="brand__text">
+              <span class="brand__name">Admin Dashboard</span>
+              <span class="brand__tagline" data-business-name>Harbor Fire Grill</span>
+            </span>
+          </div>
+
+          <div class="admin-user">
+            <div>
+              <div data-admin-name>Admin</div>
+              <div data-admin-email class="text-muted">No session</div>
+            </div>
+            <button class="btn btn-secondary" type="button" data-admin-logout>Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="auth-gate is-active" data-auth-login>
+        <div class="admin-card admin-login">
+          <p class="kicker">Restricted Access</p>
+          <h1 style="font-size: 2.4rem">Admin Login</h1>
+          <p class="admin-login__subtitle">
+            Uses `POST /api/v1/admin/auth/login` then stores bearer token in session storage.
+          </p>
+          <form class="admin-form" data-admin-login-form>
+            <div class="field">
+              <label for="admin_email">Email</label>
+              <input id="admin_email" name="email" type="email" placeholder="admin@restaurant.local" required />
+            </div>
+            <div class="field">
+              <label for="admin_password">Password</label>
+              <input id="admin_password" name="password" type="password" placeholder="Admin@12345" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="auth-gate" data-auth-app>
+        <div class="admin-layout">
+          <aside class="admin-sidebar">
+            <p class="kicker">Navigation</p>
+            <div class="admin-nav">
+              <button type="button" class="is-active" data-admin-section-button="overview">Overview</button>
+              <button type="button" data-admin-section-button="company">Company Profile</button>
+              <button type="button" data-admin-section-button="services">Services</button>
+              <button type="button" data-admin-section-button="menu">Menu</button>
+              <button type="button" data-admin-section-button="operations">Operations</button>
+            </div>
+          </aside>
+
+          <main class="admin-content">
+            <section class="admin-card admin-section is-active" data-admin-section="overview">
+              <p class="kicker">Dashboard summary</p>
+              <h2>Overview</h2>
+              <div class="admin-grid" style="margin-top: 16px">
+                <article class="metric">
+                  <div class="metric__label">Total Customers</div>
+                  <div class="metric__value" data-metric-customers>0</div>
+                </article>
+                <article class="metric">
+                  <div class="metric__label">Active Reservations</div>
+                  <div class="metric__value" data-metric-active-reservations>0</div>
+                </article>
+                <article class="metric">
+                  <div class="metric__label">Active Orders</div>
+                  <div class="metric__value" data-metric-active-orders>0</div>
+                </article>
+                <article class="metric">
+                  <div class="metric__label">Unread Messages</div>
+                  <div class="metric__value" data-metric-unread-messages>0</div>
+                </article>
+                <article class="metric">
+                  <div class="metric__label">Completed Sales</div>
+                  <div class="metric__value" data-metric-sales>PHP 0.00</div>
+                </article>
+              </div>
+
+              <h3 style="margin-top: 22px">Recent Orders</h3>
+              <div class="admin-table-wrap" style="margin-top: 10px">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order #</th>
+                      <th>Customer</th>
+                      <th>Status</th>
+                      <th>Total</th>
+                      <th>Created</th>
+                    </tr>
+                  </thead>
+                  <tbody data-overview-recent-orders></tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top: 22px">Recent Reservations</h3>
+              <div class="admin-table-wrap" style="margin-top: 10px">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Guest</th>
+                      <th>Party Size</th>
+                      <th>Status</th>
+                      <th>Date/Time</th>
+                    </tr>
+                  </thead>
+                  <tbody data-overview-recent-reservations></tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top: 22px">Recent Messages</h3>
+              <div class="admin-table-wrap" style="margin-top: 10px">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Subject</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                    </tr>
+                  </thead>
+                  <tbody data-overview-recent-messages></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="admin-card admin-section" data-admin-section="company">
+              <p class="kicker">Editable restaurant details</p>
+              <h2>Company Profile</h2>
+              <form class="admin-form" data-company-form>
+                <div class="field">
+                  <label for="business_name">Business Name</label>
+                  <input id="business_name" name="business_name" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="mission">Mission</label>
+                  <textarea id="mission" name="mission" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="vision">Vision</label>
+                  <textarea id="vision" name="vision" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="about_text">About Text</label>
+                  <textarea id="about_text" name="about_text" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" required />
+                </div>
+                <div class="field">
+                  <label for="address_line">Address</label>
+                  <input id="address_line" name="address_line" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="google_map_embed_url">Google Map Embed URL</label>
+                  <input id="google_map_embed_url" name="google_map_embed_url" type="url" required />
+                </div>
+                <div class="field">
+                  <label for="opening_hours_json">Opening Hours JSON</label>
+                  <textarea id="opening_hours_json" name="opening_hours_json"></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Save Company Profile</button>
+              </form>
+            </section>
+
+            <section class="admin-card admin-section" data-admin-section="services">
+              <p class="kicker">Service management</p>
+              <h2>Services</h2>
+
+              <form class="admin-form" data-service-form>
+                <div class="field">
+                  <label for="service_title">Title</label>
+                  <input id="service_title" name="title" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="service_description">Description</label>
+                  <textarea id="service_description" name="description" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="service_icon">Icon</label>
+                  <input id="service_icon" name="icon" type="text" placeholder="utensils" />
+                </div>
+                <div class="field">
+                  <label for="service_active">Active</label>
+                  <select id="service_active" name="is_active">
+                    <option value="1">Active</option>
+                    <option value="0">Inactive</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="service_order">Display Order</label>
+                  <input id="service_order" name="display_order" type="number" min="0" value="0" />
+                </div>
+                <div class="inline-actions">
+                  <button class="btn btn-primary" type="submit">Save Service</button>
+                  <button class="btn btn-secondary" type="button" data-service-reset>Clear</button>
+                </div>
+              </form>
+
+              <div class="admin-table-wrap" style="margin-top: 18px">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Title</th>
+                      <th>Icon</th>
+                      <th>State</th>
+                      <th>Order</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody data-services-table-body></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="admin-card admin-section" data-admin-section="menu">
+              <p class="kicker">Menu management</p>
+              <h2>Categories and Items</h2>
+
+              <h3 style="margin-top: 10px">Create Menu Category</h3>
+              <form class="admin-form" data-category-form>
+                <div class="field">
+                  <label for="category_name">Category Name</label>
+                  <input id="category_name" name="name" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="category_description">Description</label>
+                  <textarea id="category_description" name="description"></textarea>
+                </div>
+                <div class="field">
+                  <label for="category_is_active">Active</label>
+                  <select id="category_is_active" name="is_active">
+                    <option value="1">Active</option>
+                    <option value="0">Inactive</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="category_order">Display Order</label>
+                  <input id="category_order" name="display_order" type="number" min="0" value="0" />
+                </div>
+                <button class="btn btn-primary" type="submit">Create Category</button>
+              </form>
+
+              <div class="inline-actions" style="margin-top: 12px" data-menu-category-list></div>
+
+              <h3 style="margin-top: 22px">Create Menu Item</h3>
+              <form class="admin-form" data-menu-item-form>
+                <div class="field">
+                  <label for="item_category">Category</label>
+                  <select id="item_category" name="category_id" data-menu-category-select></select>
+                </div>
+                <div class="field">
+                  <label for="item_name">Item Name</label>
+                  <input id="item_name" name="name" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="item_description">Description</label>
+                  <textarea id="item_description" name="description"></textarea>
+                </div>
+                <div class="field">
+                  <label for="item_price">Price</label>
+                  <input id="item_price" name="price" type="number" min="0.01" step="0.01" required />
+                </div>
+                <div class="field">
+                  <label for="item_image">Image URL</label>
+                  <input id="item_image" name="image_url" type="url" />
+                </div>
+                <div class="field">
+                  <label for="item_available">Availability</label>
+                  <select id="item_available" name="is_available">
+                    <option value="1">Available</option>
+                    <option value="0">Unavailable</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="item_spice">Spice Level</label>
+                  <select id="item_spice" name="spice_level">
+                    <option value="none">None</option>
+                    <option value="mild">Mild</option>
+                    <option value="medium">Medium</option>
+                    <option value="hot">Hot</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="item_prep">Prep Minutes</label>
+                  <input id="item_prep" name="prep_minutes" type="number" min="1" value="10" />
+                </div>
+                <button class="btn btn-primary" type="submit">Create Menu Item</button>
+              </form>
+
+              <div class="admin-table-wrap" style="margin-top: 16px">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Category</th>
+                      <th>Price</th>
+                      <th>Available</th>
+                      <th>Prep</th>
+                    </tr>
+                  </thead>
+                  <tbody data-menu-items-table-body></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="admin-card admin-section" data-admin-section="operations">
+              <p class="kicker">Reservations, orders, messages</p>
+              <h2>Operations</h2>
+
+              <h3 style="margin-top: 12px">Reservations</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Guest</th>
+                      <th>Party</th>
+                      <th>Date/Time</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody data-reservations-table-body></tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top: 18px">Orders</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Order #</th>
+                      <th>Customer</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody data-orders-table-body></tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top: 18px">Contact Messages</h3>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Subject</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody data-contact-table-body></tbody>
+                </table>
+              </div>
+            </section>
+          </main>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./assets/js/app-bootstrap.js"></script>
+  </body>
+</html>
