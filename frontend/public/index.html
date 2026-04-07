@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harbor Fire Grill | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/public.css" />
+  </head>
+  <body data-page="home">
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="./index.html">
+            <span class="brand__badge"></span>
+            <span class="brand__text">
+              <span class="brand__name" data-business-name>Harbor Fire Grill</span>
+              <span class="brand__tagline">Wood Fire Kitchen</span>
+            </span>
+          </a>
+          <nav class="site-nav">
+            <a href="./index.html" data-nav-page="home">Home</a>
+            <a href="./about.html" data-nav-page="about">About</a>
+            <a href="./services.html" data-nav-page="services">Services</a>
+            <a href="./team.html" data-nav-page="team">Team</a>
+            <a href="./testimonials.html" data-nav-page="testimonials">Testimonials</a>
+            <a href="./order.html" data-nav-page="order">Order</a>
+            <a href="./contact.html" data-nav-page="contact">Contact</a>
+            <a href="./admin.html">Admin</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="container hero__layout">
+            <article class="hero__panel hero__panel--main" data-reveal>
+              <p class="kicker">Restaurant Business Website</p>
+              <h1 class="hero__title">Where Fire Meets Flavor, Every Single Night.</h1>
+              <p class="hero__lead" data-hero-about>
+                We blend contemporary Filipino comfort food with hospitality that feels personal.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn-primary" href="./order.html">Order food</a>
+                <a class="btn btn-subtle" href="./contact.html">Book a table</a>
+              </div>
+            </article>
+
+            <article class="hero__panel hero__panel--meta" data-reveal>
+              <div>
+                <p class="kicker">Now serving</p>
+                <h2 data-business-name>Harbor Fire Grill</h2>
+              </div>
+              <div class="hero__meta-grid">
+                <div class="hero__stat">
+                  <div class="hero__stat-label">Phone</div>
+                  <div class="hero__stat-value" data-hero-phone>+63-000-000-0000</div>
+                </div>
+                <div class="hero__stat">
+                  <div class="hero__stat-label">Address</div>
+                  <div class="hero__stat-value" data-hero-address>Address unavailable</div>
+                </div>
+              </div>
+              <div class="text-muted">
+                Designed for your backend seed data: profile, services, menu, testimonials, reservations, and contact flow.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-heading">
+              <div>
+                <p class="kicker">Core features</p>
+                <h2>Services Cards</h2>
+              </div>
+              <a class="btn btn-secondary" href="./services.html">View all</a>
+            </div>
+            <div class="grid feature-grid" data-services-preview></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container grid mission-grid">
+            <article class="mission-card card" data-reveal>
+              <p class="kicker">Mission</p>
+              <h3 data-mission>Mission details loading...</h3>
+            </article>
+            <article class="mission-card card" data-reveal>
+              <p class="kicker">Vision</p>
+              <h3 data-vision>Vision details loading...</h3>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-heading">
+              <div>
+                <p class="kicker">Popular menu items</p>
+                <h2>Preview Menu</h2>
+              </div>
+            </div>
+            <div class="grid menu-grid" data-menu-preview></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-heading">
+              <div>
+                <p class="kicker">Social proof</p>
+                <h2>Guest Testimonials</h2>
+              </div>
+              <a class="btn btn-secondary" href="./testimonials.html">See more</a>
+            </div>
+            <div class="grid listing-grid" data-testimonials-preview></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container contact-layout">
+            <article class="contact-panel card" data-reveal>
+              <p class="kicker">Reservation</p>
+              <h2>Reserve A Table</h2>
+              <p class="text-muted">
+                Submits directly to your `POST /api/v1/reservations` endpoint.
+              </p>
+              <form class="contact-form" data-reservation-form>
+                <div class="split-fields">
+                  <div class="field">
+                    <label for="guest_name">Guest Name</label>
+                    <input id="guest_name" name="guest_name" type="text" required />
+                  </div>
+                  <div class="field">
+                    <label for="guest_email">Email</label>
+                    <input id="guest_email" name="guest_email" type="email" required />
+                  </div>
+                </div>
+                <div class="split-fields">
+                  <div class="field">
+                    <label for="guest_phone">Phone</label>
+                    <input id="guest_phone" name="guest_phone" type="text" required />
+                  </div>
+                  <div class="field">
+                    <label for="party_size">Party Size</label>
+                    <input id="party_size" name="party_size" type="number" min="1" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="reservation_datetime">Reservation Date/Time</label>
+                  <input id="reservation_datetime" name="reservation_datetime" type="datetime-local" required />
+                </div>
+                <div class="field">
+                  <label for="special_request">Special Request</label>
+                  <textarea id="special_request" name="special_request"></textarea>
+                </div>
+                <div class="field__help" data-reservation-error></div>
+                <button class="btn btn-primary" type="submit">Submit Reservation</button>
+              </form>
+            </article>
+
+            <article class="contact-panel card" data-reveal>
+              <p class="kicker">Contact</p>
+              <h2>Let’s Plan Your Next Dinner</h2>
+              <div class="contact-list">
+                <div class="contact-item">
+                  <strong>Phone</strong>
+                  <div data-business-phone>Loading...</div>
+                </div>
+                <div class="contact-item">
+                  <strong>Email</strong>
+                  <div data-business-email>Loading...</div>
+                </div>
+                <div class="contact-item">
+                  <strong>Address</strong>
+                  <div data-business-address>Loading...</div>
+                </div>
+              </div>
+              <div class="map-frame" data-google-map>
+                <div class="map-placeholder">
+                  Map will render from backend company profile data.
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container site-footer__inner">
+          <div>
+            <strong data-business-name>Harbor Fire Grill</strong>
+            <div class="text-muted">© <span data-current-year></span> All rights reserved.</div>
+          </div>
+          <div class="social-list" data-social-links></div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./assets/js/app-bootstrap.js"></script>
+  </body>
+</html>
