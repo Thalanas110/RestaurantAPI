@@ -45,7 +45,7 @@ Body fields for admin login:
 - `email` (string, required)
 - `password` (string, required)
 
-Default seeded admin credentials after schema import:
+Default seeded admin credentials after running `database/seed.sql`:
 
 - `email`: `admin@restaurant.local`
 - `password`: `Admin@12345`

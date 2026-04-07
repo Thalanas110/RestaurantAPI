@@ -274,46 +274,6 @@ CREATE TABLE order_items (
         ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO company_profiles (
-    id,
-    business_name,
-    mission,
-    vision,
-    about_text,
-    phone,
-    email,
-    address_line,
-    google_map_embed_url,
-    opening_hours_json
-) VALUES (
-    1,
-    'Your Restaurant Name',
-    'Deliver outstanding dining experiences.',
-    'Be the most loved restaurant in the city.',
-    'We are a customer-first restaurant committed to quality food and warm hospitality.',
-    '+63-000-000-0000',
-    'hello@restaurant.local',
-    'Sample Address, City',
-    'https://maps.google.com',
-    JSON_OBJECT('monday', '10:00-22:00', 'tuesday', '10:00-22:00')
-)
-ON DUPLICATE KEY UPDATE id = id;
-
-INSERT INTO admin_users (
-    full_name,
-    email,
-    password_hash,
-    role,
-    is_active
-) VALUES (
-    'System Administrator',
-    'admin@restaurant.local',
-    '$2y$10$cP7ht3TcmFUxXUWw3t/sm.7vjwYSNWiZAQLoTI/agIzbEXpst79KK',
-    'super_admin',
-    1
-)
-ON DUPLICATE KEY UPDATE email = email;
-
 DELIMITER $$
 
 DROP PROCEDURE IF EXISTS getAdminUserByEmail $$

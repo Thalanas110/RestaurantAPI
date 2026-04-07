@@ -51,9 +51,12 @@ copy .env.example .env
    - Select or create DB `restaurant_api`
    - Import `backend/database/schema.sql`
 
-4. Ensure `.env` DB values match your XAMPP MySQL credentials.
+4. Import seed data:
+   - Import `backend/database/seed.sql`
 
-5. Serve the API:
+5. Ensure `.env` DB values match your XAMPP MySQL credentials.
+
+6. Serve the API:
 
 ```bash
 cd backend
@@ -90,6 +93,7 @@ Protected admin endpoints are available under `/api/v1/admin/*`:
 - Dashboard: summary, recent orders, recent reservations, recent contact messages
 
 Default seeded admin after running schema:
+Default seeded admin after running `seed.sql`:
 
 - Email: `admin@restaurant.local`
 - Password: `Admin@12345`

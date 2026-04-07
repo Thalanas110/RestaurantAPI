@@ -20,7 +20,7 @@ Admin dashboard requests are included in the imported collection under:
 
 - `12 - Admin Dashboard`
 
-Seeded admin credentials (after importing `database/schema.sql`):
+Seeded admin credentials (after importing `database/seed.sql`):
 
 - `email`: `admin@restaurant.local`
 - `password`: `Admin@12345`

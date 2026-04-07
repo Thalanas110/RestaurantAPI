@@ -6,6 +6,10 @@ Full executable schema + routine definitions:
 
 - `database/schema.sql`
 
+Seed data (admin + restaurant details):
+
+- `database/seed.sql`
+
 ## Tables Overview
 
 ### `admin_users`
