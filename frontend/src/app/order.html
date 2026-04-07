@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harbor Fire Grill | Order Food</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/public.css" />
+  </head>
+  <body data-page="order">
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="./index.html">
+            <span class="brand__badge"></span>
+            <span class="brand__text">
+              <span class="brand__name" data-business-name>Harbor Fire Grill</span>
+              <span class="brand__tagline">Wood Fire Kitchen</span>
+            </span>
+          </a>
+          <nav class="site-nav">
+            <a href="./index.html" data-nav-page="home">Home</a>
+            <a href="./about.html" data-nav-page="about">About</a>
+            <a href="./services.html" data-nav-page="services">Services</a>
+            <a href="./team.html" data-nav-page="team">Team</a>
+            <a href="./testimonials.html" data-nav-page="testimonials">Testimonials</a>
+            <a href="./order.html" data-nav-page="order">Order</a>
+            <a href="./contact.html" data-nav-page="contact">Contact</a>
+            <a href="./admin.html">Admin</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="section">
+          <div class="container">
+            <p class="kicker">Order food</p>
+            <h1>Build Your Order</h1>
+            <p class="text-muted">
+              Uses `GET /api/v1/menu-categories`, `GET /api/v1/menu-items`, then submits to `POST /api/v1/orders`.
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container order-layout">
+            <article class="order-panel card">
+              <p class="kicker">Menu filters</p>
+              <div class="category-filter-list" data-order-category-filters></div>
+
+              <h2 style="margin-top: 16px">Available Menu</h2>
+              <div class="grid menu-grid" style="margin-top: 12px" data-order-menu-list></div>
+            </article>
+
+            <article class="order-panel card">
+              <p class="kicker">Cart and checkout</p>
+              <h2>Your Cart</h2>
+              <div style="margin-top: 10px" data-order-cart-items></div>
+
+              <div class="checkout-summary">
+                <div>
+                  <span class="text-muted">Items</span>
+                  <strong data-cart-item-count>0 item(s)</strong>
+                </div>
+                <div>
+                  <span class="text-muted">Subtotal</span>
+                  <strong data-cart-subtotal>PHP 0.00</strong>
+                </div>
+              </div>
+
+              <form class="contact-form" style="margin-top: 14px" data-order-checkout-form>
+                <div class="field">
+                  <label for="order_type">Order Type</label>
+                  <select id="order_type" name="order_type">
+                    <option value="dine_in">Dine In</option>
+                    <option value="takeaway">Takeaway</option>
+                    <option value="delivery">Delivery</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tax_rate">Tax Rate</label>
+                  <input id="tax_rate" name="tax_rate" type="number" value="0.12" min="0" max="1" step="0.01" />
+                </div>
+                <div class="field">
+                  <label for="notes">Order Notes</label>
+                  <textarea id="notes" name="notes" placeholder="Optional order notes"></textarea>
+                </div>
+                <div class="inline-actions">
+                  <button class="btn btn-primary" type="submit">Place Order</button>
+                  <button class="btn btn-secondary" type="button" data-clear-cart>Clear Cart</button>
+                </div>
+              </form>
+
+              <div data-order-success></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container site-footer__inner">
+          <div>
+            <strong data-business-name>Harbor Fire Grill</strong>
+            <div class="text-muted">© <span data-current-year></span> All rights reserved.</div>
+          </div>
+          <div class="social-list" data-social-links></div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./assets/js/app-bootstrap.js"></script>
+  </body>
+</html>
