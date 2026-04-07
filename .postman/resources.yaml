@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: eaea40b0-1f37-465c-8903-3289ca13b12e
+
+localResources:
+  collections:
+    - ..\backend\docs\postman\restaurant-api.postman_collection.json
+  environments:
+    - ..\backend\docs\postman\restaurant-local.postman_environment.json

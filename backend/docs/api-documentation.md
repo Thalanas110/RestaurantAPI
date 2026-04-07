@@ -30,6 +30,26 @@ All routes are versioned under:
 
 - `GET /api/v1/health`
 
+### Admin Auth and Dashboard
+
+- `POST /api/v1/admin/auth/login`
+- `POST /api/v1/admin/auth/logout` (requires `Authorization: Bearer <token>`)
+- `GET /api/v1/admin/auth/me` (requires bearer token)
+- `GET /api/v1/admin/dashboard/summary` (requires bearer token)
+- `GET /api/v1/admin/dashboard/recent-orders?limit=10` (requires bearer token)
+- `GET /api/v1/admin/dashboard/recent-reservations?limit=10` (requires bearer token)
+- `GET /api/v1/admin/dashboard/recent-contact-messages?limit=10` (requires bearer token)
+
+Body fields for admin login:
+
+- `email` (string, required)
+- `password` (string, required)
+
+Default seeded admin credentials after schema import:
+
+- `email`: `admin@restaurant.local`
+- `password`: `Admin@12345`
+
 ### Company Profile
 
 - `GET /api/v1/company-profile`

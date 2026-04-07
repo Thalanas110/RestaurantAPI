@@ -80,3 +80,16 @@ E:\xampp\php\php.exe -S localhost:8080 -t public
 - API docs: `docs/api-documentation.md`
 - DB schema + routine map: `docs/database-schema.md`
 - Full executable SQL schema: `database/schema.sql`
+- Postman docs and import files: `docs/postman-test-cases.md`, `docs/postman/*.json`
+
+## Admin Dashboard API
+
+Protected admin endpoints are available under `/api/v1/admin/*`:
+
+- Auth: login, logout, me
+- Dashboard: summary, recent orders, recent reservations, recent contact messages
+
+Default seeded admin after running schema:
+
+- Email: `admin@restaurant.local`
+- Password: `Admin@12345`

@@ -16,6 +16,15 @@ Absolute paths:
 
 Then select environment `Restaurant Local` and run the collection in folder order.
 
+Admin dashboard requests are included in the imported collection under:
+
+- `12 - Admin Dashboard`
+
+Seeded admin credentials (after importing `database/schema.sql`):
+
+- `email`: `admin@restaurant.local`
+- `password`: `Admin@12345`
+
 ## 1. Postman Environment Setup
 
 Create a Postman environment named `Restaurant Local` with these variables:

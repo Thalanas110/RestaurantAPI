@@ -7,6 +7,8 @@ CREATE DATABASE IF NOT EXISTS restaurant_api
 USE restaurant_api;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS admin_sessions;
+DROP TABLE IF EXISTS admin_users;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS reservations;
@@ -21,6 +23,39 @@ DROP TABLE IF EXISTS customers;
 DROP TABLE IF EXISTS social_links;
 DROP TABLE IF EXISTS company_profiles;
 SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE admin_users (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    full_name VARCHAR(120) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('super_admin', 'manager') NOT NULL DEFAULT 'manager',
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    last_login_at DATETIME NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_admin_users_email (email),
+    KEY idx_admin_users_active (is_active, role)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE admin_sessions (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    admin_user_id BIGINT UNSIGNED NOT NULL,
+    token_hash CHAR(64) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    revoked_at DATETIME NULL,
+    ip_address VARCHAR(45) NULL,
+    user_agent VARCHAR(255) NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_admin_sessions_token_hash (token_hash),
+    KEY idx_admin_sessions_validity (expires_at, revoked_at),
+    CONSTRAINT fk_admin_sessions_user FOREIGN KEY (admin_user_id)
+        REFERENCES admin_users (id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE company_profiles (
     id TINYINT UNSIGNED NOT NULL,
@@ -264,7 +299,32 @@ INSERT INTO company_profiles (
 )
 ON DUPLICATE KEY UPDATE id = id;
 
+INSERT INTO admin_users (
+    full_name,
+    email,
+    password_hash,
+    role,
+    is_active
+) VALUES (
+    'System Administrator',
+    'admin@restaurant.local',
+    '$2y$10$cP7ht3TcmFUxXUWw3t/sm.7vjwYSNWiZAQLoTI/agIzbEXpst79KK',
+    'super_admin',
+    1
+)
+ON DUPLICATE KEY UPDATE email = email;
+
 DELIMITER $$
+
+DROP PROCEDURE IF EXISTS getAdminUserByEmail $$
+DROP PROCEDURE IF EXISTS updateAdminLastLogin $$
+DROP PROCEDURE IF EXISTS createAdminSession $$
+DROP PROCEDURE IF EXISTS getAdminSessionByTokenHash $$
+DROP PROCEDURE IF EXISTS revokeAdminSessionByTokenHash $$
+DROP PROCEDURE IF EXISTS getAdminDashboardSummary $$
+DROP PROCEDURE IF EXISTS getAdminRecentOrders $$
+DROP PROCEDURE IF EXISTS getAdminRecentReservations $$
+DROP PROCEDURE IF EXISTS getAdminRecentContactMessages $$
 
 DROP PROCEDURE IF EXISTS getCompanyProfile $$
 DROP PROCEDURE IF EXISTS upsertCompanyProfile $$
@@ -337,6 +397,165 @@ DROP PROCEDURE IF EXISTS addOrderItem $$
 DROP PROCEDURE IF EXISTS recalculateOrderTotals $$
 DROP PROCEDURE IF EXISTS updateOrderStatus $$
 DROP PROCEDURE IF EXISTS deleteOrder $$
+
+CREATE PROCEDURE getAdminUserByEmail(IN p_email VARCHAR(150))
+BEGIN
+    SELECT
+        id,
+        full_name,
+        email,
+        password_hash,
+        role,
+        is_active,
+        last_login_at,
+        created_at,
+        updated_at
+    FROM admin_users
+    WHERE email = p_email
+      AND is_active = 1
+    LIMIT 1;
+END $$
+
+CREATE PROCEDURE updateAdminLastLogin(IN p_admin_user_id BIGINT)
+BEGIN
+    UPDATE admin_users
+    SET last_login_at = NOW(),
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = p_admin_user_id;
+
+    SELECT
+        id,
+        full_name,
+        email,
+        role,
+        is_active,
+        last_login_at
+    FROM admin_users
+    WHERE id = p_admin_user_id;
+END $$
+
+CREATE PROCEDURE createAdminSession(
+    IN p_admin_user_id BIGINT,
+    IN p_token_hash CHAR(64),
+    IN p_expires_at DATETIME,
+    IN p_ip_address VARCHAR(45),
+    IN p_user_agent VARCHAR(255)
+)
+BEGIN
+    INSERT INTO admin_sessions (
+        admin_user_id,
+        token_hash,
+        expires_at,
+        ip_address,
+        user_agent
+    ) VALUES (
+        p_admin_user_id,
+        p_token_hash,
+        p_expires_at,
+        p_ip_address,
+        p_user_agent
+    );
+
+    SELECT
+        s.id,
+        s.admin_user_id,
+        s.token_hash,
+        s.expires_at,
+        s.revoked_at,
+        s.ip_address,
+        s.user_agent,
+        s.created_at
+    FROM admin_sessions s
+    WHERE s.id = LAST_INSERT_ID();
+END $$
+
+CREATE PROCEDURE getAdminSessionByTokenHash(IN p_token_hash CHAR(64))
+BEGIN
+    SELECT
+        s.id AS session_id,
+        s.admin_user_id,
+        s.token_hash,
+        s.expires_at,
+        s.revoked_at,
+        s.created_at AS session_created_at,
+        u.full_name,
+        u.email,
+        u.role,
+        u.is_active
+    FROM admin_sessions s
+    INNER JOIN admin_users u ON u.id = s.admin_user_id
+    WHERE s.token_hash = p_token_hash
+      AND s.revoked_at IS NULL
+      AND s.expires_at > NOW()
+      AND u.is_active = 1
+    LIMIT 1;
+END $$
+
+CREATE PROCEDURE revokeAdminSessionByTokenHash(IN p_token_hash CHAR(64))
+BEGIN
+    UPDATE admin_sessions
+    SET revoked_at = NOW()
+    WHERE token_hash = p_token_hash
+      AND revoked_at IS NULL;
+
+    SELECT ROW_COUNT() AS affected_rows;
+END $$
+
+CREATE PROCEDURE getAdminDashboardSummary()
+BEGIN
+    SELECT
+        (SELECT COUNT(*) FROM customers) AS total_customers,
+        (SELECT COUNT(*) FROM reservations WHERE status IN ('pending', 'confirmed')) AS active_reservations,
+        (SELECT COUNT(*) FROM orders WHERE status IN ('pending', 'preparing', 'ready')) AS active_orders,
+        (SELECT COUNT(*) FROM contact_messages WHERE status = 'new') AS unread_contact_messages,
+        (SELECT IFNULL(SUM(total_amount), 0.00) FROM orders WHERE status = 'completed') AS completed_sales_total;
+END $$
+
+CREATE PROCEDURE getAdminRecentOrders(IN p_limit INT)
+BEGIN
+    SELECT
+        o.id,
+        o.order_number,
+        o.order_type,
+        o.status,
+        o.total_amount,
+        o.created_at,
+        CONCAT(c.first_name, ' ', c.last_name) AS customer_name
+    FROM orders o
+    LEFT JOIN customers c ON c.id = o.customer_id
+    ORDER BY o.created_at DESC
+    LIMIT p_limit;
+END $$
+
+CREATE PROCEDURE getAdminRecentReservations(IN p_limit INT)
+BEGIN
+    SELECT
+        r.id,
+        r.guest_name,
+        r.party_size,
+        r.reservation_datetime,
+        r.status,
+        r.created_at,
+        rt.table_code
+    FROM reservations r
+    LEFT JOIN restaurant_tables rt ON rt.id = r.table_id
+    ORDER BY r.created_at DESC
+    LIMIT p_limit;
+END $$
+
+CREATE PROCEDURE getAdminRecentContactMessages(IN p_limit INT)
+BEGIN
+    SELECT
+        id,
+        full_name,
+        email,
+        subject,
+        status,
+        created_at
+    FROM contact_messages
+    ORDER BY created_at DESC
+    LIMIT p_limit;
+END $$
 
 CREATE PROCEDURE getCompanyProfile()
 BEGIN

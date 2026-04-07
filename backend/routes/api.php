@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Controllers\CompanyProfileController;
 use App\Controllers\ContactMessageController;
 use App\Controllers\CustomerController;
+use App\Controllers\AdminAuthController;
+use App\Controllers\AdminDashboardController;
 use App\Controllers\HealthController;
 use App\Controllers\MenuCategoryController;
 use App\Controllers\MenuItemController;
@@ -22,6 +24,14 @@ return static function (Router $router): void {
     $router->get('/health', [HealthController::class, 'index']);
     $router->get('/api/health', [HealthController::class, 'index']);
     $router->get('/api/v1/health', [HealthController::class, 'index']);
+
+    $router->post('/api/v1/admin/auth/login', [AdminAuthController::class, 'login']);
+    $router->post('/api/v1/admin/auth/logout', [AdminAuthController::class, 'logout']);
+    $router->get('/api/v1/admin/auth/me', [AdminAuthController::class, 'me']);
+    $router->get('/api/v1/admin/dashboard/summary', [AdminDashboardController::class, 'summary']);
+    $router->get('/api/v1/admin/dashboard/recent-orders', [AdminDashboardController::class, 'recentOrders']);
+    $router->get('/api/v1/admin/dashboard/recent-reservations', [AdminDashboardController::class, 'recentReservations']);
+    $router->get('/api/v1/admin/dashboard/recent-contact-messages', [AdminDashboardController::class, 'recentContactMessages']);
 
     $router->get('/api/v1/company-profile', [CompanyProfileController::class, 'show']);
     $router->put('/api/v1/company-profile', [CompanyProfileController::class, 'upsert']);

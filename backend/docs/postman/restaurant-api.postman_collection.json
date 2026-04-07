@@ -845,10 +845,188 @@
       ]
     },
     {
-      "name": "12 - Negative Cases",
+      "name": "12 - Admin Dashboard",
       "item": [
         {
-          "name": "TC-029 Missing Required Field (Customer Email)",
+          "name": "TC-029 Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@restaurant.local\",\n  \"password\": \"Admin@12345\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/admin/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.success).to.eql(true);",
+                  "pm.environment.set('admin_token', json.data.access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-030 Admin Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}", "type": "text" }
+            ],
+            "url": "{{base_url}}/admin/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.data.email).to.eql('admin@restaurant.local');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-031 Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}", "type": "text" }
+            ],
+            "url": "{{base_url}}/admin/dashboard/summary"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "const json = pm.response.json();",
+                  "pm.expect(Number(json.data.total_customers)).to.be.at.least(0);",
+                  "pm.expect(Number(json.data.active_orders)).to.be.at.least(0);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-032 Dashboard Recent Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}", "type": "text" }
+            ],
+            "url": "{{base_url}}/admin/dashboard/recent-orders?limit=10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "const json = pm.response.json();",
+                  "pm.expect(Array.isArray(json.data)).to.eql(true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-033 Dashboard Recent Reservations",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}", "type": "text" }
+            ],
+            "url": "{{base_url}}/admin/dashboard/recent-reservations?limit=10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "const json = pm.response.json();",
+                  "pm.expect(Array.isArray(json.data)).to.eql(true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-034 Dashboard Recent Contact Messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}", "type": "text" }
+            ],
+            "url": "{{base_url}}/admin/dashboard/recent-contact-messages?limit=10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "const json = pm.response.json();",
+                  "pm.expect(Array.isArray(json.data)).to.eql(true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-035 Admin Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}", "type": "text" }
+            ],
+            "url": "{{base_url}}/admin/auth/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.environment.unset('admin_token');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "13 - Negative Cases",
+      "item": [
+        {
+          "name": "TC-036 Missing Required Field (Customer Email)",
           "request": {
             "method": "POST",
             "header": [
@@ -876,7 +1054,7 @@
           ]
         },
         {
-          "name": "TC-030 Customer Not Found",
+          "name": "TC-037 Customer Not Found",
           "request": {
             "method": "GET",
             "header": [
@@ -901,10 +1079,10 @@
       ]
     },
     {
-      "name": "13 - Cleanup",
+      "name": "14 - Cleanup",
       "item": [
         {
-          "name": "TC-031 Delete Order",
+          "name": "TC-038 Delete Order",
           "request": {
             "method": "DELETE",
             "header": [
@@ -927,7 +1105,7 @@
           ]
         },
         {
-          "name": "TC-032 Delete Reservation",
+          "name": "TC-039 Delete Reservation",
           "request": {
             "method": "DELETE",
             "header": [
@@ -950,7 +1128,7 @@
           ]
         },
         {
-          "name": "TC-033 Delete Restaurant Table",
+          "name": "TC-040 Delete Restaurant Table",
           "request": {
             "method": "DELETE",
             "header": [
@@ -973,7 +1151,7 @@
           ]
         },
         {
-          "name": "TC-034 Delete Menu Item",
+          "name": "TC-041 Delete Menu Item",
           "request": {
             "method": "DELETE",
             "header": [
@@ -996,7 +1174,7 @@
           ]
         },
         {
-          "name": "TC-035 Delete Menu Category",
+          "name": "TC-042 Delete Menu Category",
           "request": {
             "method": "DELETE",
             "header": [
@@ -1019,7 +1197,7 @@
           ]
         },
         {
-          "name": "TC-036 Delete Contact Message",
+          "name": "TC-043 Delete Contact Message",
           "request": {
             "method": "DELETE",
             "header": [
@@ -1042,7 +1220,7 @@
           ]
         },
         {
-          "name": "TC-037 Delete Testimonial",
+          "name": "TC-044 Delete Testimonial",
           "request": {
             "method": "DELETE",
             "header": [
@@ -1065,7 +1243,7 @@
           ]
         },
         {
-          "name": "TC-038 Delete Team Member",
+          "name": "TC-045 Delete Team Member",
           "request": {
             "method": "DELETE",
             "header": [
@@ -1088,7 +1266,7 @@
           ]
         },
         {
-          "name": "TC-039 Delete Service",
+          "name": "TC-046 Delete Service",
           "request": {
             "method": "DELETE",
             "header": [
@@ -1111,7 +1289,7 @@
           ]
         },
         {
-          "name": "TC-040 Delete Social Link",
+          "name": "TC-047 Delete Social Link",
           "request": {
             "method": "DELETE",
             "header": [
@@ -1134,7 +1312,7 @@
           ]
         },
         {
-          "name": "TC-041 Delete Customer",
+          "name": "TC-048 Delete Customer",
           "request": {
             "method": "DELETE",
             "header": [

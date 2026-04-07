@@ -8,6 +8,24 @@ Full executable schema + routine definitions:
 
 ## Tables Overview
 
+### `admin_users`
+
+Admin dashboard accounts:
+
+- full name and unique email
+- password hash (bcrypt)
+- role (`super_admin`, `manager`)
+- active flag and last login timestamp
+
+### `admin_sessions`
+
+Bearer-token sessions for admin authentication:
+
+- linked admin user
+- hashed token (`sha256`)
+- expiry and revoke timestamps
+- metadata (IP, user-agent)
+
 ### `company_profiles`
 
 Stores core company/restaurant profile for Home/About/Contact sections:
@@ -123,6 +141,7 @@ Order line items:
 
 ## Relationships
 
+- `admin_sessions.admin_user_id -> admin_users.id`
 - `menu_items.category_id -> menu_categories.id`
 - `reservations.customer_id -> customers.id`
 - `reservations.table_id -> restaurant_tables.id`
@@ -134,6 +153,18 @@ Order line items:
 ## Stored Procedures (Routines)
 
 All API data operations are routed through procedures.
+
+### Admin Auth and Dashboard
+
+- `getAdminUserByEmail`
+- `updateAdminLastLogin`
+- `createAdminSession`
+- `getAdminSessionByTokenHash`
+- `revokeAdminSessionByTokenHash`
+- `getAdminDashboardSummary`
+- `getAdminRecentOrders`
+- `getAdminRecentReservations`
+- `getAdminRecentContactMessages`
 
 ### Company Profile
 
